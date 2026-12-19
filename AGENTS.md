@@ -55,6 +55,9 @@ git commit -m "feat(scope): one concise sentence"
 
 # 5. Open PR
 gh pr create --title "<same as commit title>" --body "<brief description of changes and test coverage>"
+
+# 6. After checks pass, squash-merge so master gets one commit per feature
+gh pr merge <n> --squash                 # the repo allows squash merges only
 ```
 
 Rules: coverage must stay ≥ 80%. Do not commit with failing tests.
