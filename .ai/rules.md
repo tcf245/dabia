@@ -22,17 +22,14 @@
 
 Every new task MUST follow these steps in order before touching any code:
 
-1. **Save current work**: Check `git status`. If there are uncommitted changes, stash them with a descriptive message:
+1. **Leave current work alone**: other sessions may share the main checkout, so do not stash, switch branches or discard changes there.
+2. **Branch from latest master in your own worktree**:
    ```bash
-   git stash push -m "wip: <brief description>"
+   git fetch origin master
+   git worktree add ../.admin-runs/dabia-<short-desc> -b <type>/<short-desc> origin/master   # e.g. feat/add-deck-filter
+   cd ../.admin-runs/dabia-<short-desc>
    ```
-2. **Sync and branch from latest master**:
-   ```bash
-   git checkout master
-   git pull origin master
-   git checkout -b <type>/<short-desc>   # e.g. feat/add-deck-filter
-   ```
-   Never branch from a stale local master or an existing feature branch.
+   Never branch from a stale local master or an existing feature branch. Remove the worktree (`git worktree remove`) after the PR is merged.
 
 3. **Clarify requirements** before writing any code. Ask immediately if anything is unclear.
 

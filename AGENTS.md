@@ -29,18 +29,16 @@ bash scripts/test.sh
 cd frontend && npm run lint && npx tsc -b
 ```
 
-## Task Kickoff Checklist (MANDATORY for every new task)
+## Task Kickoff Checklist (every new task)
 
 Before writing any code:
 
 ```bash
-# 1. Stash any uncommitted work
-git stash push -m "wip: <description>"   # skip if working tree is clean
-
-# 2. Branch from latest master
-git checkout master
-git pull origin master
-git checkout -b <type>/<short-desc>      # e.g. feat/ fix/ refactor/
+# 1-2. Work in your own worktree from the latest master; leave the main checkout
+#      and any uncommitted work in it alone (other sessions may be using it)
+git fetch origin master
+git worktree add ../.admin-runs/dabia-<short-desc> -b <type>/<short-desc> origin/master   # e.g. feat/ fix/ refactor/
+cd ../.admin-runs/dabia-<short-desc>
 ```
 
 Before opening a PR:
@@ -64,7 +62,7 @@ Rules: coverage must stay ≥ 80%. Do not commit with failing tests.
 
 ---
 
-## Non-Negotiable Rules (read .ai/rules.md for full detail)
+## Rules (full detail in .ai/rules.md)
 
 - All code, comments, commits, and docs must be in **English**
 - Communicate with the user in **Chinese**
