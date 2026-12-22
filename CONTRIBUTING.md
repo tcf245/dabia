@@ -49,4 +49,5 @@ We follow the **[Conventional Commits](https://www.conventionalcommits.org/en/v1
 
 - Use **Alembic** for all database schema (DDL) and seed data updates.
 - Do not modify existing migration files; always create a new migration.
+- A migration that creates a table must also run `ALTER TABLE <table> ENABLE ROW LEVEL SECURITY`, because Supabase exposes the `public` schema. `backend/tests/test_rls.py` fails otherwise.
 - Use placeholder or anonymous data for seed data to protect privacy.
