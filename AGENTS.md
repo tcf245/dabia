@@ -8,6 +8,7 @@ Read these files before starting any task:
 |---|---|
 | `.ai/rules.md` | Behavior rules, TDD workflow, git conventions |
 | `.ai/architecture.md` | Tech stack, domain model, critical constraints |
+| `.ai/security.md` | Threat model: what to protect, what is accepted on purpose, what can change freely |
 | `.ai/ui-design.md` | Color palette, typography, design language |
 | `.ai/api-design.md` | API endpoint specifications |
 | `.ai/decisions/` | Architecture Decision Records (why, not just what) |
